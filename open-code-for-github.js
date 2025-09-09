@@ -23,11 +23,16 @@
                 return btn;
             }
         }
-        return null;
+        const addFileBtn = document.querySelector("button[aria-label='Add file']");
+        if (addFileBtn) {
+            addFileBtn.parentNode.style.display = "flex";
+            addFileBtn.parentNode.style.gap = "10px";
+        }
+        return addFileBtn ?? null;
     }
 
     function addButton() {
-        if (!isRepoPage()) return;
+        // if (!isRepoPage()) return;
 
         const codeButton = findCodeButton();
         if (!codeButton) return;
@@ -64,9 +69,9 @@
             menu.appendChild(item);
         }
 
-        const repoPath = location.pathname.split("/").slice(0, 3).join("/");
+        const repoPath = location.pathname;
         addMenuItem("Open in Github1s", `https://github1s.com${repoPath}`);
-        // addMenuItem("Open in GithubBox", `https://githubbox.com${repoPath}`);
+        addMenuItem("Open in Stackblitz", `https://github.stackblitz.com${repoPath}`);
         addMenuItem("Open in Gitpod", `https://gitpod.io/#${location.href}`);
 
         document.body.appendChild(menu);
